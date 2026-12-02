@@ -1,2 +1,3 @@
-// Susejing Themes - Kurumi Tokisaki Part 3
+// Susejing Themes - Kurumi Tokisaki
+// Minimal plugin entry for Kino theme packs
 module.exports = {};
