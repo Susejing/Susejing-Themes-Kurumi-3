@@ -1,117 +1,184 @@
 {
+  "id": "susejing-themes-kurumi-3",
+  "name": "Susejing Kurumi Part 3",
+  "version": "1.1.0",
   "apiVersion": 26,
-  "name": "Susejing Themes - Kurumi 3",
-  "version": "1.0.0",
-  "description": "Elegant dedicated themes for Kurumi Tokisaki (Date A Live) - Part 3. Intense and dramatic final set.",
+  "entry": "plugin.js",
+  "description": "Temas elegantes dedicados a Kurumi Tokisaki (Date A Live) - Parte 3. Set final intenso y dramatico.",
   "author": "Susejing",
-  "themes": [
+  "homepage": "https://github.com/Susejing/Susejing-Themes-Kurumi-3",
+  "hosts": [],
+  "categories": ["themes"],
+  "capabilities": ["screen"],
+  "screen": {
+    "label": "Susejing Kurumi 3",
+    "labelEn": "Susejing Kurumi 3",
+    "icon": "palette",
+    "menuOpens": "screen",
+    "opensFrom": ["menu", "settings"]
+  },
+  "appThemes": [
     {
       "id": "kurumi-dual-pistols",
-      "name": "Kurumi • Dual Pistols",
+      "name": {"es": "Kurumi • Dual Pistols", "en": "Kurumi • Dual Pistols"},
       "colors": {
         "accent": "#C41E3A",
         "onAccent": "#FFFFFF",
-        "surface": "#0F0A0A",
-        "onSurface": "#F5E6E8",
-        "surfaceVariant": "#1A1212"
+        "background": "#0F0A0A",
+        "surface": "#1A1212",
+        "textPrimary": "#F5E6E8"
       },
-      "images": {
-        "background": {
-          "asset": "https://raw.githubusercontent.com/Susejing/Susejing-Themes-Kurumi-3/main/12.webp",
+      "background": {
+        "image": {
+          "asset": "kurumi-dual-pistols",
           "fit": "top",
           "dim": 0.68
         }
-      }
+      },
+      "assets": [
+        {
+          "id": "kurumi-dual-pistols",
+          "path": "12.webp",
+          "sha256": "1153a0c8cfe960d7c57cf4383ae930808dd6a57540491ecc646852203af67ef6",
+          "bytes": 114436
+        }
+      ],
+      "adjustable": {"background": true}
     },
     {
       "id": "kurumi-sunset",
-      "name": "Kurumi • Sunset Pole",
+      "name": {"es": "Kurumi • Sunset Pole", "en": "Kurumi • Sunset Pole"},
       "colors": {
         "accent": "#E85A4F",
         "onAccent": "#FFFFFF",
-        "surface": "#1A0F0A",
-        "onSurface": "#F8E8E0",
-        "surfaceVariant": "#2A1810"
+        "background": "#1A0F0A",
+        "surface": "#2A1810",
+        "textPrimary": "#F8E8E0"
       },
-      "images": {
-        "background": {
-          "asset": "https://raw.githubusercontent.com/Susejing/Susejing-Themes-Kurumi-3/main/10.webp",
+      "background": {
+        "image": {
+          "asset": "kurumi-sunset",
           "fit": "top",
           "dim": 0.65
         }
-      }
+      },
+      "assets": [
+        {
+          "id": "kurumi-sunset",
+          "path": "10.webp",
+          "sha256": "342545ed5f9c3e4d869cbd9a580757f0accb8b45e6b219821a7e40ec0823e2ac",
+          "bytes": 66210
+        }
+      ],
+      "adjustable": {"background": true}
     },
     {
       "id": "kurumi-back-red",
-      "name": "Kurumi • Red Back",
+      "name": {"es": "Kurumi • Red Back", "en": "Kurumi • Red Back"},
       "colors": {
         "accent": "#8B0000",
         "onAccent": "#FFEEEE",
-        "surface": "#120808",
-        "onSurface": "#F5E0E0",
-        "surfaceVariant": "#1F1010"
+        "background": "#120808",
+        "surface": "#1F1010",
+        "textPrimary": "#F5E0E0"
       },
-      "images": {
-        "background": {
-          "asset": "https://raw.githubusercontent.com/Susejing/Susejing-Themes-Kurumi-3/main/10b.webp",
+      "background": {
+        "image": {
+          "asset": "kurumi-back-red",
           "fit": "top",
           "dim": 0.70
         }
-      }
+      },
+      "assets": [
+        {
+          "id": "kurumi-back-red",
+          "path": "10b.webp",
+          "sha256": "40a2d07a081f5b584ae611075f8e42fdd00a39bf0bee65e7dc03fa0f5bb5ba3c",
+          "bytes": 112088
+        }
+      ],
+      "adjustable": {"background": true}
     },
     {
       "id": "kurumi-pistol-gears",
-      "name": "Kurumi • Pistol Gears",
+      "name": {"es": "Kurumi • Pistol Gears", "en": "Kurumi • Pistol Gears"},
       "colors": {
         "accent": "#D4A017",
         "onAccent": "#1A0A00",
-        "surface": "#1A120A",
-        "onSurface": "#F5EDE0",
-        "surfaceVariant": "#2A1F12"
+        "background": "#1A120A",
+        "surface": "#2A1F12",
+        "textPrimary": "#F5EDE0"
       },
-      "images": {
-        "background": {
-          "asset": "https://raw.githubusercontent.com/Susejing/Susejing-Themes-Kurumi-3/main/08.webp",
+      "background": {
+        "image": {
+          "asset": "kurumi-pistol-gears",
           "fit": "top",
           "dim": 0.68
         }
-      }
+      },
+      "assets": [
+        {
+          "id": "kurumi-pistol-gears",
+          "path": "08.webp",
+          "sha256": "4a409f7f6ff1bf242872054199f3aa64a0e69af6a012b21ac0c37b69f1618b45",
+          "bytes": 133294
+        }
+      ],
+      "adjustable": {"background": true}
     },
     {
       "id": "kurumi-intense",
-      "name": "Kurumi • Intense Gaze",
+      "name": {"es": "Kurumi • Intense Gaze", "en": "Kurumi • Intense Gaze"},
       "colors": {
         "accent": "#E63946",
         "onAccent": "#FFFFFF",
-        "surface": "#0A0A0A",
-        "onSurface": "#F0E0E5",
-        "surfaceVariant": "#151010"
+        "background": "#0A0A0A",
+        "surface": "#151010",
+        "textPrimary": "#F0E0E5"
       },
-      "images": {
-        "background": {
-          "asset": "https://raw.githubusercontent.com/Susejing/Susejing-Themes-Kurumi-3/main/06.webp",
+      "background": {
+        "image": {
+          "asset": "kurumi-intense",
           "fit": "top",
           "dim": 0.80
         }
-      }
+      },
+      "assets": [
+        {
+          "id": "kurumi-intense",
+          "path": "06.webp",
+          "sha256": "450e123fbfa44fdfbfaa59a40a91fcc4156dc6953f08393aa7a18d42aac099c7",
+          "bytes": 126706
+        }
+      ],
+      "adjustable": {"background": true}
     },
     {
       "id": "kurumi-shattered",
-      "name": "Kurumi • Shattered",
+      "name": {"es": "Kurumi • Shattered", "en": "Kurumi • Shattered"},
       "colors": {
         "accent": "#C41E3A",
         "onAccent": "#FFFFFF",
-        "surface": "#0F0A0A",
-        "onSurface": "#F5E6E8",
-        "surfaceVariant": "#1A1212"
+        "background": "#0F0A0A",
+        "surface": "#1A1212",
+        "textPrimary": "#F5E6E8"
       },
-      "images": {
-        "background": {
-          "asset": "https://raw.githubusercontent.com/Susejing/Susejing-Themes-Kurumi-3/main/04.webp",
+      "background": {
+        "image": {
+          "asset": "kurumi-shattered",
           "fit": "top",
           "dim": 0.72
         }
-      }
+      },
+      "assets": [
+        {
+          "id": "kurumi-shattered",
+          "path": "04.webp",
+          "sha256": "4830ce889b0e486d91f2c7a3938f605b9652f7b004eeef5e29b80569ac6e7603",
+          "bytes": 137008
+        }
+      ],
+      "adjustable": {"background": true}
     }
   ]
 }
