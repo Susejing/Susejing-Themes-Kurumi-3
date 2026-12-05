@@ -1,7 +1,7 @@
 {
   "id": "susejing-themes-kurumi-3",
   "name": "Susejing Kurumi Part 3",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "apiVersion": 26,
   "entry": "plugin.js",
   "description": "Temas elegantes dedicados a Kurumi Tokisaki (Date A Live) - Parte 3. Set final intenso y dramatico.",
@@ -377,8 +377,8 @@
     "screen"
   ],
   "screen": {
-    "label": "Susejing Kurumi Part 3",
-    "labelEn": "Susejing Kurumi Part 3",
+    "label": "Kurumi Parte 3",
+    "labelEn": "Kurumi Parte 3",
     "icon": "palette",
     "menuOpens": "screen",
     "opensFrom": [
