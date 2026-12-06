@@ -1,13 +1,13 @@
-// Apply screen for Susejing Kurumi Part 3
+// Pantalla «Aplicar tema» de Susejing Kurumi Part 3 — con portadas
 const THEMES = [
-  { id: "kurumi-dual-pistols", nameEs: "Kurumi • Dual Pistols", nameEn: "Kurumi • Dual Pistols" },
-  { id: "kurumi-sunset", nameEs: "Kurumi • Sunset Pole", nameEn: "Kurumi • Sunset Pole" },
-  { id: "kurumi-back-red", nameEs: "Kurumi • Red Back", nameEn: "Kurumi • Red Back" },
-  { id: "kurumi-pistol-gears", nameEs: "Kurumi • Pistol Gears", nameEn: "Kurumi • Pistol Gears" },
-  { id: "kurumi-intense", nameEs: "Kurumi • Intense Gaze", nameEn: "Kurumi • Intense Gaze" },
-  { id: "kurumi-shattered", nameEs: "Kurumi • Shattered", nameEn: "Kurumi • Shattered" },
+  { id: "kurumi-dual-pistols", nombre: "Kurumi • Dual Pistols", cover: "https://raw.githubusercontent.com/Susejing-Themes-Kurumi-3/main/12.webp" },
+  { id: "kurumi-sunset", nombre: "Kurumi • Sunset Pole", cover: "https://raw.githubusercontent.com/Susejing-Themes-Kurumi-3/main/10.webp" },
+  { id: "kurumi-back-red", nombre: "Kurumi • Red Back", cover: "https://raw.githubusercontent.com/Susejing-Themes-Kurumi-3/main/10b.webp" },
+  { id: "kurumi-pistol-gears", nombre: "Kurumi • Pistol Gears", cover: "https://raw.githubusercontent.com/Susejing-Themes-Kurumi-3/main/08.webp" },
+  { id: "kurumi-intense", nombre: "Kurumi • Intense Gaze", cover: "https://raw.githubusercontent.com/Susejing-Themes-Kurumi-3/main/06.webp" },
+  { id: "kurumi-shattered", nombre: "Kurumi • Shattered", cover: "https://raw.githubusercontent.com/Susejing-Themes-Kurumi-3/main/04.webp" },
 ];
-const PACK_TITLE = "Susejing Kurumi Part 3";
+const PACK_TITLE = "Susejing Kurumi 3";
 const GALLERY_REPO = "Susejing/Susejing-Gallery";
 
 function isEs(lang) {
@@ -17,32 +17,21 @@ function isEs(lang) {
 function themeCards(activeTheme, es) {
   return THEMES.map(function (t) {
     var on = activeTheme === t.id;
-    return {
-      type: "Card",
-      key: "t_" + t.id,
-      children: [{
-        type: "Column",
-        padding: 14,
-        gap: 8,
-        children: [
-          {
-            type: "Row",
-            mainAxisAlignment: "spaceBetween",
-            crossAxisAlignment: "center",
-            children: [
-              { type: "Text", text: es ? t.nameEs : t.nameEn, style: "h3" },
-              { type: "Text", text: on ? (es ? "Activo" : "Active") : "", style: "caption", color: "primary" }
-            ]
-          },
-          {
-            type: "ElevatedButton",
-            labelText: on ? (es ? "Volver al tema de Kino" : "Back to Kino theme") : (es ? "Aplicar tema" : "Apply theme"),
-            labelTextEn: on ? "Back to Kino theme" : "Apply theme",
-            onPressed: { go: { useTheme: { theme: on ? null : t.id } } }
-          }
-        ]
-      }]
-    };
+    var kids = [];
+    if (t.cover) {
+      kids.push({ type: "Image", url: t.cover, aspect: "16:9", fit: "cover", key: "cover_" + t.id });
+    }
+    kids.push({ type: "Row", mainAxisAlignment: "spaceBetween", crossAxisAlignment: "center", children: [
+      { type: "Text", text: t.nombre, style: "h3" },
+      { type: "Text", text: on ? (es ? "Activo" : "Active") : "", style: "caption", color: "primary" }
+    ] });
+    kids.push({
+      type: "ElevatedButton",
+      labelText: on ? (es ? "Volver al tema de Kino" : "Back to Kino theme") : (es ? "Aplicar tema" : "Apply theme"),
+      labelTextEn: on ? "Back to Kino theme" : "Apply theme",
+      onPressed: { go: { useTheme: { theme: on ? null : t.id } } }
+    });
+    return { type: "Card", key: "t_" + t.id, children: [{ type: "Column", padding: 14, gap: 8, children: kids }] };
   });
 }
 
@@ -50,40 +39,19 @@ export async function screen(ctx) {
   var es = isEs(ctx && ctx.lang);
   var active = (ctx && ctx.activeTheme) || null;
   var children = [
-    {
-      type: "Text",
-      text: es
-        ? "Toca Aplicar para usar el tema en toda la app. Tambien en Ajustes > Apariencia."
-        : "Tap Apply to use the theme across the app. Also in Settings > Appearance.",
-      style: "body",
-      color: "muted"
-    }
+    { type: "Text", text: es ? "Toca Aplicar para usar el tema en toda la app. Tambien en Ajustes > Apariencia." : "Tap Apply to use the theme across the app. Also in Settings > Appearance.", style: "body", color: "muted" }
   ].concat(themeCards(active, es));
   children.push({
-    type: "OutlinedButton",
-    icon: "image",
+    type: "OutlinedButton", icon: "image",
     labelText: es ? "Volver a Susejing Gallery" : "Back to Susejing Gallery",
     labelTextEn: "Back to Susejing Gallery",
     onPressed: { go: { plugin: { repo: GALLERY_REPO } } }
   });
   return {
     type: "Scaffold",
-    appBar: {
-      type: "AppBar",
-      mergeWithKinoBar: true,
-      dense: true,
-      title: PACK_TITLE,
-      leading: {
-        type: "IconButton",
-        icon: "close",
-        labelText: es ? "Cerrar" : "Close",
-        onPressed: { close: true }
-      }
-    },
-    body: {
-      type: "SingleChildScrollView",
-      children: [{ type: "Column", padding: 16, gap: 12, children: children }]
-    }
+    appBar: { type: "AppBar", mergeWithKinoBar: true, dense: true, title: PACK_TITLE,
+      leading: { type: "IconButton", icon: "close", labelText: es ? "Cerrar" : "Close", onPressed: { close: true } } },
+    body: { type: "SingleChildScrollView", children: [{ type: "Column", padding: 16, gap: 12, children: children }] }
   };
 }
 
